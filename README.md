@@ -1,0 +1,11 @@
+# ReinjectAcePilot
+
+A library mod for [Phantom Brigade](https://braceyourselfgames.com/phantom-brigade/) that adds a function to reinject a persistent pilot into the scenarios of existing sites.
+
+It is compatible with game release version **2.1.0**. It works with both the Steam and Epic installs of the game. All library mods are fragile and susceptible to breakage whenever a new version is released.
+
+Phantom Brigade has a mechanic for special enemy pilots who have personalities and can follow the player as they progress through the campaign. These special pilots are internally referred to as persistent pilots. Persistent pilots are a province-level feature that's configured through a province modifier. When a site is created in a province with a persistent pilot modifier, the persistent pilot is injected into the scenario for the site. Various rules on the site control whether this injection is allowed.
+
+Enemy persistent pilots have a trauma mechanic similar to player pilots. When an enemy persistent pilot is knocked out or its unit is destroyed in combat, the enemy pilot will receive an increase to its trauma level. Similar to player pilots, it's permadeath for the pilot if this level exceed the pilot's trauma limit. This is handled by removing the province modifier for the pilot. If the trauma level is lower than the limit, the game updates the scenarios for existing sites to remove the injection for that pilot.
+
+This removal logic is unfortunately baked into the game. If a modder wants the persistent pilot to continue to appear in combat for existing sites, the scenarios have to be refreshed to re-inject the pilot. This is extra logic that has to be added to the game. Fortunately, the campaign mechanic is very flexible and has numerous places where the game logic can be extended with some custom code. This mod provides a single function, `ForceScenarioUpdate`, that will trigger a regeneration of the scenario for a site. This function can be combined with the built-in function `ModifyOverworldPoints` which runs a list of functions against a filtered set of sites. When that combo is added to the `effectsOnEvents` of the active quest with a filter event type of `OverworldPointCombatPostDebriefing`, the scenarios for all existing combat sites can be refreshed and have the persistent pilot re-injected.

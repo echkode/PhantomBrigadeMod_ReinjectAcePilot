@@ -1,0 +1,37 @@
+workshop: 
+configEdits: 
+textEdits:
+  languages:
+    English:
+      sectors:
+        overworld_quests:
+          text:
+            mod_liberation__s_01_main_a_header:
+              text: All out
+              textSource: 
+            mod_liberation__s_01_main_a_text:
+              text: 'The resistance forces have relayed detailed intel about every target in the region. You can engage in any order: all that matters is overwhelming the enemy.'
+              textSource: 
+            mod_liberation__s_01_main_cd_hvt_text:
+              text: >-
+                [ff][sp=s_icon_l24_inv_empty2]   Objective 1
+                         [cc]Take out enough high value targets to break the enemy morale[ff]
+              textSource: 
+            mod_liberation__s_01_main_cd_main_text:
+              text: >-
+                [ff][b9e7ff][sp=s_icon_l24_inv_repeat2]   Objective 2
+                         [cc]Weaken the enemy by attacking secondary targets around the province[ff][-]
+              textSource: 
+            mod_liberation_a_header:
+              text: Liberation
+              textSource: 
+            mod_liberation_a_text:
+              text: Free the province from the invaders.
+              textSource: 
+assetBundles: 
+libraryDLLs:
+  files:
+  - enabled: true
+    relative: true
+    path: bin/Release/ReinjectAcePilot.dll
+extraFiles: 
